@@ -1,0 +1,28 @@
+{
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "@tinymce/tinymce-react": "^5.1.0",
+    "docx": "^8.5.0",
+    "jspdf": "^2.5.2",
+    "next": "14.2.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tinymce": "^7.3.0"
+  },
+  "description": "WaitSupport \u2014 Support First. Support letters while you wait for an NHS autism or ADHD assessment. Next.js + Tailwind + Supabase + Admin Panel.",
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.40",
+    "tailwindcss": "^3.4.0"
+  },
+  "name": "waitsupport",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "next lint",
+    "postinstall": "node scripts/copy-tinymce.js",
+    "start": "next start"
+  },
+  "version": "1.0.0"
+}
