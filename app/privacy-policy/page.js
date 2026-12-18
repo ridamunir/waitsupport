@@ -6,9 +6,11 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <article className="content-html">
-        <h1>Privacy Policy</h1>
+    <main className="ws-container">
+      <section className="ws-section">
+      <article className="ws-card content-html" style={{ maxWidth: "52rem", marginInline: "auto" }}>
+        <p className="ws-eyebrow">Privacy</p>
+        <h1 className="ws-h1">Privacy Policy</h1>
         <p>Last updated: 5 December 2026.</p>
         <p>
           WaitSupport is built to collect as little as possible. The letters are made in your
@@ -91,6 +93,7 @@ export default function PrivacyPolicyPage() {
           top.
         </p>
       </article>
+      </section>
     </main>
   );
 }

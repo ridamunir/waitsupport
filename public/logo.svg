@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="72" viewBox="0 0 320 72" role="img" aria-labelledby="wsTitle wsDesc">
   <title id="wsTitle">WaitSupport</title>
-  <desc id="wsDesc">WaitSupport logo — two overlapping rounded arcs forming a W with a check tick, and the tagline Support First.</desc>
-  <!-- Mark: two overlapping rounded arcs forming a W, with a teal check tick. -->
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Left arc of the W, navy -->
-    <path d="M6 14 L16 50 L26 22" stroke="#0C2D4D" stroke-width="7"/>
-    <!-- Right arc of the W, teal, overlapping the first -->
-    <path d="M26 22 L36 50 L46 14" stroke="#0E9488" stroke-width="7"/>
-    <!-- Check tick crossing the W -->
-    <path d="M40 34 L48 42 L60 24" stroke="#0E9488" stroke-width="6"/>
+  <desc id="wsDesc">WaitSupport logo — an envelope with a teal check badge, and the tagline Support First.</desc>
+  <!-- Mark: envelope + check badge in a navy rounded square. -->
+  <g>
+    <rect x="4" y="8" width="56" height="56" rx="14" fill="#0C2D4D"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="15" y="24" width="33" height="23" rx="3.5"/>
+      <path d="M16.5 27 L31.5 38.5 L46.5 27"/>
+    </g>
+    <circle cx="47" cy="50" r="10.5" fill="#0E9488" stroke="#FFFFFF" stroke-width="2.4"/>
+    <path d="M42.4 50.2 L45.6 53.4 L51.6 46.9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="70" y="34" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0C2D4D">WaitSupport</text>
-  <text x="71" y="56" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="600" letter-spacing="2" fill="#0E9488">Support First</text>
+  <text x="74" y="36" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#0C2D4D">WaitSupport</text>
+  <text x="75" y="58" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="2.5" fill="#0E9488">SUPPORT FIRST</text>
 </svg>

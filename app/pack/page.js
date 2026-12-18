@@ -5,10 +5,10 @@ import { TIMELINE_PROMPTS, DOCUMENTS_CHECKLIST } from "../../lib/letters";
 export const metadata = {
   title: "The £19 Pack — WaitSupport",
   description:
-    "One pack, £19 one-time. The School SENCO letter, Workplace letter, EHCP Section 36 request, Access to Work helper, follow-up letter, evidence diary, school meeting script and assessment prep checklist.",
+    "The free School SENCO letter for everyone, plus the £19 one-time pack: Workplace letter, EHCP Section 36 request, Access to Work helper, follow-up letter, evidence diary, school meeting script and assessment prep checklist.",
 };
 
-// Who each pack item is for. Teaser copy only — no full letter text.
+// Who each item is for. Teaser copy only — no full letter text.
 const WHO_FOR = {
   school: "Parents — for a child at school",
   workplace: "Adults — for work",
@@ -20,140 +20,180 @@ const WHO_FOR = {
   "assessment-prep": "Parents — for the assessment",
 };
 
+function Tick() {
+  return (
+    <span className="ws-tick-icon" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path
+          d="M2.5 7.5L5.5 10.5L11.5 3.5"
+          stroke="currentColor"
+          strokeWidth="2.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
 export default function PackPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <p>
-        <Link href="/" className="text-sm font-semibold text-[#0E9488] hover:underline">
-          ← Back to the letter generator
-        </Link>
-      </p>
-      <header className="mt-4">
-        <h1 className="text-3xl font-bold text-[#0C2D4D]">The £19 pack</h1>
-        <p className="mt-2 text-slate-600">
-          One pack, £19 one-time. The free School SENCO letter plus seven more tools
-          and letters for school, work and assessment — never described as
-          assessment-only, because most of the pack is about support while you wait.
+    <main className="ws-container">
+      <section className="ws-section">
+        <p className="ws-eyebrow">The £19 pack</p>
+        <h1 className="ws-h1">The free letter, plus the £19 pack</h1>
+        <p className="ws-lead">
+          The free School SENCO letter is for everyone. The £19 pack adds the letters
+          and tools for school, work and assessment — support while you wait, not
+          assessment-only.
         </p>
-        <p className="mt-3 rounded-lg bg-amber-50 px-4 py-3 font-semibold text-amber-800">
-          Checkout is not live yet — this page shows what is included.
-        </p>
-        <p className="mt-3 text-2xl font-bold text-[#0C2D4D]">£19 one-time</p>
-        <p className="mt-1 text-sm text-slate-600">
-          £19 one-time. Stripe fees (about 1.5% + 20p) apply when checkout goes live
-          — the price you see is what you pay.
-        </p>
-      </header>
 
-      <section className="mt-8" aria-label="What is inside the pack">
-        <h2 className="text-2xl font-bold text-[#0C2D4D]">What is inside</h2>
-        <div className="mt-4 space-y-4">
+        <div className="ws-card" style={{ marginTop: "1.5rem" }}>
+          <p className="ws-h2" style={{ marginTop: 0 }}>
+            £19 one-time
+          </p>
+          <p>
+            One payment of £19 — not a subscription, and not per letter. Stripe fees
+            (about 1.5% + 20p) apply when checkout goes live, and the price you see
+            is what you pay: £19 in total, nothing added on top.
+          </p>
+          <p className="ws-notice ws-notice-amber" style={{ marginTop: "1rem" }}>
+            Checkout is not live yet — nothing on this page takes payment. This page
+            shows exactly what is included.
+          </p>
+          <p style={{ marginTop: "1rem" }}>
+            <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
+              Start with my free School SENCO letter
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="ws-section" style={{ paddingTop: 0 }} aria-label="What is inside">
+        <p className="ws-eyebrow">What is inside</p>
+        <h2 className="ws-h2">The free letter, plus the £19 pack</h2>
+        <p>
+          The School SENCO letter below is free for everyone and is not part of the
+          paid pack. Everything marked as included is in the £19 pack.
+        </p>
+        <div className="ws-grid-2" style={{ marginTop: "1.5rem" }}>
           {PACK_ITEMS.map((item) => (
-            <article
-              key={item.id}
-              className="rounded-lg border border-slate-200 bg-white p-4"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-bold text-slate-900">{item.title}</h3>
+            <article key={item.id} className="ws-card">
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "flex-start",
+                  justifyContent: "space-between",
+                  gap: "0.5rem",
+                }}
+              >
+                <h3 style={{ marginTop: 0 }}>{item.title}</h3>
                 {item.free ? (
-                  <span className="rounded-full bg-[#0E9488] px-2 py-0.5 text-xs font-bold text-white">
-                    FREE
-                  </span>
+                  <span className="ws-badge ws-badge-free">Free for everyone</span>
                 ) : (
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">
-                    Included in the £19 pack
-                  </span>
+                  <span className="ws-badge ws-badge-pack">In the £19 pack</span>
                 )}
               </div>
-              <p className="mt-1 text-sm font-semibold text-slate-700">
-                {WHO_FOR[item.id]}
+              <p>
+                <strong>{WHO_FOR[item.id]}</strong>
               </p>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
+              <ul className="ws-tick-list">
                 {item.teasers.map((t) => (
-                  <li key={t}>{t}</li>
+                  <li key={t} className="ws-tick">
+                    <Tick />
+                    <span>{t}</span>
+                  </li>
                 ))}
               </ul>
+              {item.free && (
+                <p style={{ marginTop: "1rem" }}>
+                  <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
+                    Get this letter free
+                  </Link>
+                </p>
+              )}
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-10" aria-label="Evidence Pack Builder">
-        <h2 className="text-2xl font-bold text-[#0C2D4D]">Inside the Evidence Pack Builder</h2>
-        <p className="mt-2 text-slate-600">
-          The Evidence Pack Builder is part of the pack. It helps you gather your own
-          notes and documents in one place, ready for a school meeting or an
-          assessment. Try the builder now —{" "}
-          <Link href="/evidence-pack-builder" className="font-semibold text-[#0E9488] hover:underline">
-            open the Evidence Pack Builder →
-          </Link>
+      <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Evidence Pack Builder">
+        <p className="ws-eyebrow">Inside the pack</p>
+        <h2 className="ws-h2">Inside the Evidence Pack Builder</h2>
+        <p>
+          The Evidence Pack Builder is part of the £19 pack. It helps you gather your
+          own notes and documents in one place, ready for a school meeting or an
+          assessment. You can preview it now —{" "}
+          <Link href="/evidence-pack-builder">open the Evidence Pack Builder →</Link>
         </p>
-        <div className="mt-4 space-y-4">
-          <article className="rounded-lg border border-slate-200 bg-white p-4">
-            <h3 className="font-bold text-slate-900">Evidence Diary</h3>
-            <p className="mt-1 text-sm text-slate-600">
+        <div className="ws-grid-3" style={{ marginTop: "1.5rem" }}>
+          <article className="ws-card">
+            <h3 style={{ marginTop: 0 }}>Evidence Diary</h3>
+            <p>
               A blank diary template you fill in yourself. Five columns: When, Where,
               What happened, What it affected, What helped. One labelled teaching
               example shows the format — nothing is pre-filled.
             </p>
           </article>
-          <article className="rounded-lg border border-slate-200 bg-white p-4">
-            <h3 className="font-bold text-slate-900">Developmental Timeline</h3>
-            <p className="mt-1 text-sm text-slate-600">
-              Write-in prompts for each stage, in your own words:
-            </p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
+          <article className="ws-card">
+            <h3 style={{ marginTop: 0 }}>Developmental Timeline</h3>
+            <p>Write-in prompts for each stage, in your own words:</p>
+            <ul className="ws-tick-list">
               {TIMELINE_PROMPTS.map((p) => (
-                <li key={p.stage}>{p.stage}</li>
+                <li key={p.stage} className="ws-tick">
+                  <Tick />
+                  <span>{p.stage}</span>
+                </li>
               ))}
             </ul>
           </article>
-          <article className="rounded-lg border border-slate-200 bg-white p-4">
-            <h3 className="font-bold text-slate-900">Documents Checklist</h3>
-            <p className="mt-1 text-sm text-slate-600">
-              A tick list of documents to gather:
-            </p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
+          <article className="ws-card">
+            <h3 style={{ marginTop: 0 }}>Documents Checklist</h3>
+            <p>A tick list of documents to gather:</p>
+            <ul className="ws-tick-list">
               {DOCUMENTS_CHECKLIST.map((d) => (
-                <li key={d.label}>{d.label}</li>
+                <li key={d.label} className="ws-tick">
+                  <Tick />
+                  <span>{d.label}</span>
+                </li>
               ))}
             </ul>
           </article>
         </div>
       </section>
 
-      <section
-        className="mt-10 rounded-xl border border-slate-200 bg-white p-6"
-        aria-label="What happens after you get the free letter"
-      >
-        <h2 className="text-2xl font-bold text-[#0C2D4D]">
-          What happens after you get the free letter
-        </h2>
-        <p className="mt-2 text-sm text-slate-600">
+      <section className="ws-section" style={{ paddingTop: 0 }} aria-label="What happens after you get the free letter">
+        <p className="ws-eyebrow">After the free letter</p>
+        <h2 className="ws-h2">What happens after you get the free letter</h2>
+        <p>
           When you ask for the free School SENCO letter, we send three short emails
           over the first week. Here is what each one says.
         </p>
-        <div className="mt-4 space-y-4">
-          <article className="rounded-lg bg-slate-50 p-4">
-            <h3 className="font-bold text-slate-900">Day 0 — Your free letter is ready</h3>
-            <p className="mt-1 text-sm text-slate-600">
+        <div className="ws-grid-3" style={{ marginTop: "1.5rem" }}>
+          <article className="ws-card">
+            <span className="ws-badge ws-badge-free">Day 0</span>
+            <h3>Your free letter is ready</h3>
+            <p>
               Your School SENCO letter is attached. It explains what the letter asks
               for, how to send it to the SENCO — by email or printed — and why you
               should keep a copy and write down the date you sent it.
             </p>
           </article>
-          <article className="rounded-lg bg-slate-50 p-4">
-            <h3 className="font-bold text-slate-900">Day 3 — Getting ready for the school meeting</h3>
-            <p className="mt-1 text-sm text-slate-600">
+          <article className="ws-card">
+            <span className="ws-badge ws-badge-free">Day 3</span>
+            <h3>Getting ready for the school meeting</h3>
+            <p>
               The school will often ask for a meeting. This email explains how to
               prepare: write down the 2 or 3 changes that would help most, start a
               short diary of what happens and what helps, and take your notes to the
               meeting. It points to the School Meeting Script in the £19 pack.
             </p>
           </article>
-          <article className="rounded-lg bg-slate-50 p-4">
-            <h3 className="font-bold text-slate-900">Day 7 — If you have not heard back</h3>
-            <p className="mt-1 text-sm text-slate-600">
+          <article className="ws-card">
+            <span className="ws-badge ws-badge-free">Day 7</span>
+            <h3>If you have not heard back</h3>
+            <p>
               If the school has not replied, this email explains what to do next: send
               a short follow-up letter, ask for the reasons for the decision in
               writing, and ask for the next step. It explains what the Follow-up /
@@ -164,42 +204,55 @@ export default function PackPage() {
         </div>
       </section>
 
-      <section className="mt-10" aria-label="Before you buy">
-        <h2 className="text-2xl font-bold text-[#0C2D4D]">Before you buy</h2>
-        <ul className="mt-3 space-y-2 text-slate-600">
-          <li>
-            <strong className="text-slate-900">One pack, one payment.</strong> £19
-            once — not a subscription, and not per letter.
-          </li>
-          <li>
-            <strong className="text-slate-900">Checkout is not live yet.</strong>{" "}
-            Nothing on this page takes payment.
-          </li>
-          <li>
-            <strong className="text-slate-900">Letters strengthen a request.</strong>{" "}
-            A letter is allowed — never a requirement, and never a guarantee of
-            support.
-          </li>
-          <li>
-            <strong className="text-slate-900">Not legal advice.</strong> This is
-            general information, not legal or medical advice.
-          </li>
-        </ul>
-        <p className="mt-6">
-          <Link
-            href="/"
-            className="inline-block rounded-md bg-[#0C2D4D] px-4 py-2 font-semibold text-white"
-          >
-            ← Back to the free letter generator
-          </Link>
-        </p>
-      </section>
-
-      <footer className="mt-12 border-t border-slate-200 pt-4 text-sm text-slate-500">
-        <p>
+      <section className="ws-section" style={{ paddingTop: 0 }} aria-label="Before you buy">
+        <div className="ws-card">
+          <p className="ws-eyebrow">Honest, before you buy</p>
+          <h2 className="ws-h2" style={{ marginTop: 0 }}>
+            Before you buy
+          </h2>
+          <ul className="ws-tick-list ws-tick-list-2">
+            <li className="ws-tick">
+              <Tick />
+              <span>
+                <strong>One pack, one payment.</strong> £19 once — not a subscription,
+                and not per letter.
+              </span>
+            </li>
+            <li className="ws-tick">
+              <Tick />
+              <span>
+                <strong>Checkout is not live yet.</strong> Nothing on this page takes
+                payment.
+              </span>
+            </li>
+            <li className="ws-tick">
+              <Tick />
+              <span>
+                <strong>Letters strengthen a request.</strong> A letter is allowed —
+                never a requirement, and never a guarantee of support.
+              </span>
+            </li>
+            <li className="ws-tick">
+              <Tick />
+              <span>
+                <strong>Not legal advice.</strong> This is general information, not
+                legal or medical advice.
+              </span>
+            </li>
+          </ul>
+          <p style={{ marginTop: "1.25rem" }}>
+            <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-navy">
+              Start with the free School SENCO letter
+            </Link>{" "}
+            <Link href="/evidence-pack-builder" className="ws-btn ws-btn-ghost">
+              Preview the Evidence Pack Builder
+            </Link>
+          </p>
+        </div>
+        <p style={{ marginTop: "1.5rem" }}>
           {BRAND.name} — {BRAND.tagline} · {BRAND.domain}
         </p>
-      </footer>
+      </section>
     </main>
   );
 }

@@ -8,9 +8,11 @@ export const metadata = {
 
 export default function AboutUsPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <article className="content-html">
-        <h1>About WaitSupport</h1>
+    <main className="ws-container">
+      <section className="ws-section">
+      <article className="ws-card content-html" style={{ maxWidth: "52rem", marginInline: "auto" }}>
+        <p className="ws-eyebrow">About WaitSupport</p>
+        <h1 className="ws-h1">About WaitSupport</h1>
         <p>
           WaitSupport helps people waiting for an autism or ADHD assessment get support now, instead
           of waiting for a diagnosis first. We make plain-English support letters and simple tools
@@ -76,7 +78,7 @@ export default function AboutUsPage() {
 
         <h2>How it works</h2>
         <p>
-          Use the <Link href="/">Support Letter Generator</Link> to make your first School SENCO
+          Use the <Link href="/letter-generator?letter=school">Support Letter Generator</Link> to make your first School SENCO
           letter free, in exchange for an email address. The{" "}
           <Link href="/pack">Full Pack (£19, one-time)</Link> adds the Workplace letter, the EHCP
           Section 36 request, the Access to Work Helper, a Follow-up / Escalation letter, the
@@ -89,6 +91,7 @@ export default function AboutUsPage() {
           <Link href="/faqs">FAQs</Link>.
         </p>
       </article>
+      </section>
     </main>
   );
 }

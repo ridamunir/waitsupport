@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="WaitSupport">
   <title>WaitSupport</title>
-  <!-- Mark alone: two overlapping rounded arcs forming a W, with a teal check tick. -->
+  <!-- Mark alone: envelope + teal check badge in a navy rounded square. -->
   <rect width="64" height="64" rx="14" fill="#0C2D4D"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10 16 L19 48 L28 24" stroke="#FFFFFF" stroke-width="6"/>
-    <path d="M28 24 L37 48 L46 16" stroke="#0E9488" stroke-width="6"/>
-    <path d="M40 36 L47 43 L56 28" stroke="#0E9488" stroke-width="5"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="11" y="19" width="36" height="25" rx="4"/>
+    <path d="M12.5 22.5 L29 35 L45.5 22.5"/>
   </g>
+  <circle cx="48" cy="47" r="11" fill="#0E9488" stroke="#FFFFFF" stroke-width="2.6"/>
+  <path d="M43.2 47.2 L46.6 50.6 L52.8 43.8" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

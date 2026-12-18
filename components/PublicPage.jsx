@@ -2,37 +2,50 @@ import Link from "next/link";
 import { pageUrl } from "@/lib/languages";
 
 // Shared public rendering for a content page in any language.
+// Approved Design v1 wrapper: warm background comes from the layout,
+// content sits in white .ws-card sections. Props/API unchanged.
 export default function PublicPage({ page, subPages = [], demoBanner, homeHref, homeLabel = "← Home" }) {
+  const publishedSubPages = subPages.filter((p) => p.status === "published");
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      {demoBanner}
-      {page.sections?.length ? (
-        page.sections.map((section) => (
-          <section key={section.id} className="mb-8">
-            {section.variables.map((v) => (
-              <div key={v.id} className="content-html" dangerouslySetInnerHTML={{ __html: v.value_html || "" }} />
-            ))}
-          </section>
-        ))
-      ) : (
-        <div className="content-html">
-          <h1>{page.title || page.slug}</h1>
-          <p>Content coming soon.</p>
-        </div>
-      )}
-      {subPages.length > 0 && (
-        <div className="mt-8">
-          <h2 className="mb-3 text-xl font-bold">In this guide</h2>
-          <ul className="space-y-1">
-            {subPages.filter((p) => p.status === "published").map((sp) => (
-              <li key={sp.id}>
-                <Link href={pageUrl(sp)} className="text-blue-600 hover:underline">{sp.title || sp.slug}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <p className="mt-10"><Link href={homeHref} className="text-blue-600 hover:underline">{homeLabel}</Link></p>
+    <main className="ws-container">
+      <section className="ws-section">
+        {demoBanner}
+        {page.sections?.length ? (
+          page.sections.map((section) => (
+            <article key={section.id} className="ws-card" style={{ marginBottom: "1.5rem" }}>
+              {section.variables.map((v) => (
+                <div key={v.id} className="content-html" dangerouslySetInnerHTML={{ __html: v.value_html || "" }} />
+              ))}
+            </article>
+          ))
+        ) : (
+          <article className="ws-card content-html">
+            <h1 className="ws-h1">{page.title || page.slug}</h1>
+            <p>Content coming soon.</p>
+          </article>
+        )}
+        {publishedSubPages.length > 0 && (
+          <div className="ws-card" style={{ marginTop: "1.5rem" }}>
+            <p className="ws-eyebrow">In this guide</p>
+            <h2 className="ws-h2" style={{ marginTop: 0 }}>In this guide</h2>
+            <ul className="ws-tick-list">
+              {publishedSubPages.map((sp) => (
+                <li key={sp.id} className="ws-tick">
+                  <span className="ws-tick-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                      <path d="M2.5 7.5L5.5 10.5L11.5 3.5" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <Link href={pageUrl(sp)}>{sp.title || sp.slug}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <p style={{ marginTop: "2rem" }}>
+          <Link href={homeHref} className="ws-btn ws-btn-ghost">{homeLabel}</Link>
+        </p>
+      </section>
     </main>
   );
 }
@@ -40,7 +53,7 @@ export default function PublicPage({ page, subPages = [], demoBanner, homeHref, 
 export function DemoBanner({ configured }) {
   if (configured) return null;
   return (
-    <div className="mb-6 rounded-md bg-amber-100 px-4 py-3 text-sm font-medium text-amber-900">
+    <div className="ws-notice ws-notice-amber" style={{ marginBottom: "1.5rem" }}>
       Demo data — connect Supabase to save changes
     </div>
   );

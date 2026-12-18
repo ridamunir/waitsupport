@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FaqAccordion from "../../components/FaqAccordion";
 
 export const metadata = {
   title: "FAQs — WaitSupport",
@@ -59,31 +60,38 @@ const FAQS = [
 
 export default function FaqsPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="mb-2 text-3xl font-bold text-[#0C2D4D]">FAQs</h1>
-      <p className="mb-8 text-slate-600">
-        Answers to the questions we hear most. Still stuck?{" "}
-        <Link href="/contact-us" className="text-[#0E9488] hover:underline">
-          Contact us
-        </Link>
-        .
-      </p>
-      <div className="space-y-4">
-        {FAQS.map((item) => (
-          <details
-            key={item.q}
-            className="rounded-lg border border-slate-200 bg-white px-5 py-4"
-          >
-            <summary className="cursor-pointer text-base font-semibold text-[#0C2D4D]">
-              {item.q}
-            </summary>
-            <p className="mt-3 leading-relaxed text-slate-600">{item.a}</p>
-          </details>
-        ))}
-      </div>
-      <p className="mt-10 text-sm text-slate-500">
-        This page is general information, not legal or medical advice.
-      </p>
+    <main className="ws-container">
+      <section className="ws-section">
+        <p className="ws-eyebrow">Questions &amp; answers</p>
+        <h1 className="ws-h1">FAQs</h1>
+        <p className="ws-lead">
+          Answers to the questions we hear most. Still stuck?{" "}
+          <Link href="/contact-us">Contact us</Link>.
+        </p>
+
+        <div style={{ marginTop: "2rem", maxWidth: "52rem" }}>
+          <FaqAccordion items={FAQS} />
+        </div>
+
+        <div className="ws-card" style={{ marginTop: "2rem", textAlign: "center" }}>
+          <h2 className="ws-h2" style={{ marginTop: 0 }}>
+            Ready to ask for support?
+          </h2>
+          <p>
+            Your first School SENCO letter is free — no diagnosis needed, because
+            support is based on need.
+          </p>
+          <p style={{ marginTop: "1rem" }}>
+            <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
+              Get my free School SENCO letter
+            </Link>
+          </p>
+        </div>
+
+        <p className="ws-notice" style={{ marginTop: "1.5rem" }}>
+          This page is general information, not legal or medical advice.
+        </p>
+      </section>
     </main>
   );
 }

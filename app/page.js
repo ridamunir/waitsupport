@@ -1,6 +1,23 @@
 import Link from "next/link";
-import LetterGenerator from "../components/LetterGenerator";
-import { BRAND, PACK_ITEMS } from "../lib/brand";
+import { BLOGS } from "../lib/blogs";
+import {
+  ArrowRightIcon,
+  BriefcaseIcon,
+  CalendarIcon,
+  CheckIcon,
+  ChecklistIcon,
+  ChevronDownIcon,
+  DiaryIcon,
+  DownloadIcon,
+  FileIcon,
+  FollowupIcon,
+  HeartIcon,
+  LockIcon,
+  MailIcon,
+  ScaleIcon,
+  SchoolIcon,
+  UsersIcon,
+} from "../components/Icons";
 
 export const metadata = {
   title:
@@ -9,191 +26,512 @@ export const metadata = {
     "WaitSupport helps parents and adults in the UK who are waiting for an autism or ADHD assessment. Support is based on need, not diagnosis. Your first School SENCO letter is free.",
 };
 
-export default function HomePage() {
+const LETTER_CARDS = [
+  {
+    id: "school",
+    icon: SchoolIcon,
+    badge: "Free",
+    badgeClass: "ws-badge-free",
+    audience: "For parents",
+    title: "School SENCO Letter",
+    line: "Ask the SENCO for SEN support based on need — no diagnosis needed.",
+  },
+  {
+    id: "workplace",
+    icon: BriefcaseIcon,
+    badge: "£19 pack",
+    badgeClass: "ws-badge-pack",
+    audience: "For adults at work",
+    title: "Workplace Adjustments Letter",
+    line: "Ask your employer for reasonable adjustments, in plain English.",
+  },
+  {
+    id: "ehcp",
+    icon: FileIcon,
+    badge: "£19 pack",
+    badgeClass: "ws-badge-pack",
+    audience: "For parents",
+    title: "EHCP Request Letter",
+    line: "Ask your Local Authority for an EHC needs assessment (section 36).",
+  },
+  {
+    id: "followup",
+    icon: FollowupIcon,
+    badge: "£19 pack",
+    badgeClass: "ws-badge-pack",
+    audience: "For parents & adults",
+    title: "Follow-up Letter",
+    line: "Follow up clearly when the answer is no, or there is no reply.",
+  },
+];
+
+const HERO_TICKS = [
+  "No diagnosis needed to ask",
+  "First school letter free for an email",
+  "Nothing you type is stored",
+];
+
+const WHO_FOR = [
+  {
+    icon: UsersIcon,
+    title: "Parents waiting for a child's assessment",
+    ticks: [
+      "Ask the SENCO for SEN support now",
+      "Prepare evidence and a meeting script",
+      "Request an EHC needs assessment when needed",
+    ],
+  },
+  {
+    icon: BriefcaseIcon,
+    title: "Adults waiting for their own assessment",
+    ticks: [
+      "Ask for reasonable adjustments",
+      "Prepare for Access to Work",
+      "Follow up clearly if the answer is no",
+    ],
+  },
+];
+
+const STEPS = [
+  {
+    icon: MailIcon,
+    title: "Choose your letter",
+    line: "Pick the letter you need. The School SENCO letter is free for an email address.",
+  },
+  {
+    icon: ChecklistIcon,
+    title: "Tick what applies",
+    line: "Tick the difficulties and adjustments that apply. Only what you tick goes in, and you can edit your own details — the fixed legal wording stays locked.",
+  },
+  {
+    icon: DownloadIcon,
+    title: "Copy or download",
+    line: "Copy the letter, or download it as a PDF or Word document, then send it to the school or employer yourself.",
+  },
+];
+
+const WHAT_NEXT = [
+  {
+    icon: DiaryIcon,
+    title: "Evidence",
+    line: "Short, dated notes about what happened and what helped. The Evidence Diary is a blank template for exactly this.",
+  },
+  {
+    icon: CalendarIcon,
+    title: "A meeting",
+    line: "A meeting with the SENCO to agree support and a date to review it. The School Meeting Script helps you prepare for it.",
+  },
+  {
+    icon: FileIcon,
+    title: "The EHCP question",
+    line: "Whether your child needs more than the school can give on its own. The EHCP Section 36 Request Letter is ready for that step.",
+  },
+];
+
+// The nine pieces in the paid pack. The free School SENCO letter is for
+// everyone and is not part of the pack, so it is not listed here.
+const PACK_PIECES = [
+  "Workplace Reasonable Adjustments Letter",
+  "EHCP Section 36 Request Letter",
+  "Access to Work Helper",
+  "Follow-up / Escalation Letter",
+  "Evidence Diary",
+  "School Meeting Script",
+  "Assessment Prep Checklist",
+  "Developmental Timeline",
+  "Documents Checklist",
+];
+
+const DIARY_COLUMNS = [
+  "When",
+  "Where",
+  "What happened",
+  "What it affected",
+  "What helped",
+];
+
+const TRUST_POINTS = [
+  {
+    icon: FileIcon,
+    title: "Template-based",
+    line: "Every letter follows a fixed template with fixed legal wording. Nothing is written by AI, and there is no chatbot.",
+  },
+  {
+    icon: LockIcon,
+    title: "Made in your browser",
+    line: "Your letter is made on your own device. Nothing you type is sent anywhere, and nothing is stored.",
+  },
+  {
+    icon: ScaleIcon,
+    title: "Honest about limits",
+    line: "General information, not legal or medical advice. A letter strengthens a request — it is never a guarantee of support.",
+  },
+  {
+    icon: HeartIcon,
+    title: "Not the NHS",
+    line: "WaitSupport is not affiliated with the NHS. It exists for the wait: support based on need, not diagnosis.",
+  },
+];
+
+const FAQ_PREVIEW = [
+  {
+    q: "Do I need a diagnosis to get support?",
+    a: "No. Support should be based on need, not a diagnosis. In school, SEN support should be given when a child needs more than the usual teaching. At work, you can ask for a conversation about reasonable adjustments without a diagnosis.",
+  },
+  {
+    q: "Is the letter legally required?",
+    a: "No, never. You can ask in person, by email, or in a short letter of your own. Our letters simply help you make that request clearly, in writing, with a record of what you asked for.",
+  },
+  {
+    q: "Will the letter guarantee support?",
+    a: "No. No letter can guarantee support, and we never promise that. A school, employer or Local Authority makes its own decision — a clear, specific, written request gives it the best chance.",
+  },
+  {
+    q: "Is the first letter really free?",
+    a: "Yes. The first School SENCO letter is free, in exchange for an email address. There is no card, no trial, and no charge.",
+  },
+];
+
+function Tick({ children, light = false }) {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <header className="text-center">
-        <img src="/logo.svg" alt="WaitSupport logo" className="mx-auto h-16 w-16" />
-        <p className="mt-3 text-2xl font-bold text-[#0C2D4D]">{BRAND.name}</p>
-        <p className="text-sm font-semibold tracking-wide text-[#0E9488] uppercase">
-          {BRAND.tagline}
-        </p>
-        <h1 className="mt-4 text-3xl font-bold leading-tight text-[#0C2D4D] sm:text-4xl">
-          Support letters while you wait for an autism or ADHD assessment
-        </h1>
-        <p className="mx-auto mt-3 max-w-xl text-slate-600">
-          Waiting for an assessment can take a long time. Support should be based on
-          need, not diagnosis — so you can ask for help now, while you wait. Your
-          first School SENCO letter is free.
-        </p>
-        <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600">
-          For parents and adults on a long NHS wait who cannot afford private
-          assessment, or who are blocked on Right to Choose.
-        </p>
-      </header>
+    <li className={`ws-tick${light ? " text-slate-100" : ""}`}>
+      <span className="ws-tick-icon" aria-hidden="true">
+        <CheckIcon />
+      </span>
+      <span>{children}</span>
+    </li>
+  );
+}
 
-      <div className="mt-8">
-        <LetterGenerator />
-      </div>
+export default function HomePage() {
+  const guides = BLOGS.slice(0, 3);
 
-      <section className="mt-12" aria-label="What happens next">
-        <h2 className="text-2xl font-bold text-[#0C2D4D]">What happens next</h2>
-        <p className="mt-2 text-slate-600">
-          When you send a letter, the school will often ask for three things:
-        </p>
-        <ol className="mt-3 space-y-3">
-          <li className="rounded-lg border border-slate-200 bg-white p-4">
-            <p className="font-semibold text-slate-900">1. Evidence</p>
-            <p className="text-sm text-slate-600">
-              Short, dated notes about what happened and what helped. The Evidence
-              Diary in the paid pack is a blank template for exactly this.
-            </p>
-          </li>
-          <li className="rounded-lg border border-slate-200 bg-white p-4">
-            <p className="font-semibold text-slate-900">2. A meeting</p>
-            <p className="text-sm text-slate-600">
-              A meeting with the SENCO to agree support and a date to review it. The
-              School Meeting Script in the paid pack helps you prepare for it.
-            </p>
-          </li>
-          <li className="rounded-lg border border-slate-200 bg-white p-4">
-            <p className="font-semibold text-slate-900">3. The EHCP question</p>
-            <p className="text-sm text-slate-600">
-              Whether your child needs more than the school can give on its own. The
-              EHCP Section 36 Request Letter in the paid pack is ready for that step.
-            </p>
-          </li>
-        </ol>
-        <p className="mt-3 text-sm text-slate-600">
-          The paid pack has all three ready — see{" "}
-          <Link href="/pack" className="font-semibold text-[#0E9488] hover:underline">
-            what is inside the £19 pack
-          </Link>
-          .
-        </p>
+  return (
+    <main>
+      {/* Compact hero — the generator lives on its own page. */}
+      <section className="ws-container pb-10 pt-10 sm:pt-14">
+        <div className="max-w-3xl">
+          <p className="ws-eyebrow">Support First</p>
+          <h1 className="ws-h1 mt-3">
+            Support letters while you wait for an autism or ADHD assessment
+          </h1>
+          <p className="ws-lead mt-4">
+            The wait can be months, or years. Support should be based on
+            need, not diagnosis — so you can ask for help now, while you
+            wait. For parents and adults on a long NHS wait who cannot
+            afford private assessment, or who are blocked on Right to
+            Choose.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/letter-generator?letter=school"
+              className="ws-btn ws-btn-primary"
+            >
+              Create my free SENCO letter
+              <ArrowRightIcon className="h-5 w-5" />
+            </Link>
+            <Link href="/pack" className="ws-btn ws-btn-ghost">
+              See the £19 pack
+            </Link>
+          </div>
+          <ul className="ws-tick-list mt-7 sm:grid-cols-3">
+            {HERO_TICKS.map((tick) => (
+              <Tick key={tick}>{tick}</Tick>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <section className="mt-12" aria-label="How it works">
-        <h2 className="text-2xl font-bold text-[#0C2D4D]">How it works</h2>
-        <ol className="mt-3 space-y-3">
-          <li className="rounded-lg border border-slate-200 bg-white p-4">
-            <p className="font-semibold text-slate-900">Step 1 — Choose your letter</p>
-            <p className="text-sm text-slate-600">
-              Pick the letter you need. The School SENCO letter is free.
-            </p>
-          </li>
-          <li className="rounded-lg border border-slate-200 bg-white p-4">
-            <p className="font-semibold text-slate-900">Step 2 — Tick what applies</p>
-            <p className="text-sm text-slate-600">
-              Tick the difficulties and adjustments that apply to you or your child.
-              Only what you tick goes into the letter.
-            </p>
-          </li>
-          <li className="rounded-lg border border-slate-200 bg-white p-4">
-            <p className="font-semibold text-slate-900">Step 3 — Copy or download</p>
-            <p className="text-sm text-slate-600">
-              Copy the letter, or download it as a PDF or Word document, and send it
-              to the school or employer yourself.
-            </p>
-          </li>
-        </ol>
+      {/* Four letter cards, directly under the hero. */}
+      <section className="ws-container pb-14" aria-label="Choose a letter">
+        <div className="ws-grid-4">
+          {LETTER_CARDS.map((card) => {
+            const Icon = card.icon;
+            return (
+              <Link
+                key={card.id}
+                href={`/letter-generator?letter=${card.id}`}
+                className="ws-card group flex h-full flex-col transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(12,45,77,0.12)]"
+              >
+                <span className="flex items-start justify-between gap-3">
+                  <span className="ws-icon-badge">
+                    <Icon />
+                  </span>
+                  <span className={`ws-badge ${card.badgeClass}`}>{card.badge}</span>
+                </span>
+                <span className="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  {card.audience}
+                </span>
+                <span className="ws-h3 mt-1">{card.title}</span>
+                <span className="ws-muted mt-2">{card.line}</span>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px] font-semibold text-[#0b7a70]">
+                  Start this letter
+                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
       </section>
 
-      <section className="mt-12 rounded-xl bg-[#0C2D4D] p-6 text-white" aria-label="The paid pack">
-        <h2 className="text-2xl font-bold">The £19 pack — one-time payment</h2>
-        <p className="mt-2 text-sm text-slate-200">
-          One pack, £19 once. It includes everything below — the free School SENCO
-          letter plus seven more tools and letters for school, work and assessment.
+      {/* Who it's for */}
+      <section className="border-y border-[#EDE6DA] bg-white">
+        <div className="ws-container ws-section">
+          <p className="ws-eyebrow">Who it&rsquo;s for</p>
+          <h2 className="ws-h2 mt-3 max-w-2xl">
+            Support now, while the assessment wait goes on
+          </h2>
+          <p className="ws-lead mt-3 max-w-2xl">
+            WaitSupport is built for a long NHS wait, where support is
+            needed now and the assessment is still a long way off.
+          </p>
+          <div className="ws-grid-2 mt-8">
+            {WHO_FOR.map((group) => {
+              const Icon = group.icon;
+              return (
+                <div key={group.title} className="ws-card bg-[#FAF7F2]">
+                  <span className="ws-icon-badge">
+                    <Icon />
+                  </span>
+                  <h3 className="ws-h3 mt-4">{group.title}</h3>
+                  <ul className="ws-tick-list mt-4">
+                    {group.ticks.map((tick) => (
+                      <Tick key={tick}>{tick}</Tick>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="ws-container ws-section">
+        <p className="ws-eyebrow">How it works</p>
+        <h2 className="ws-h2 mt-3">Three steps, in your browser</h2>
+        <div className="ws-grid-3 mt-8">
+          {STEPS.map((step, index) => {
+            const Icon = step.icon;
+            return (
+              <div key={step.title} className="ws-card">
+                <span className="flex items-center justify-between">
+                  <span className="ws-icon-badge">
+                    <Icon />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0C2D4D] text-sm font-bold text-white"
+                  >
+                    {index + 1}
+                  </span>
+                </span>
+                <h3 className="ws-h3 mt-4">{step.title}</h3>
+                <p className="ws-muted mt-2">{step.line}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* What happens next */}
+      <section className="ws-container pb-14 sm:pb-16">
+        <p className="ws-eyebrow">After you send it</p>
+        <h2 className="ws-h2 mt-3">What happens next</h2>
+        <p className="ws-lead mt-3 max-w-2xl">
+          When you send a letter, the school will often ask for three
+          things. The pack has all three ready.
         </p>
-        <ul className="mt-4 space-y-1 text-sm">
-          {PACK_ITEMS.map((item) => (
-            <li key={item.id} className="flex gap-2">
-              <span aria-hidden="true">✓</span>
-              <span>
-                {item.title}
-                {item.free ? " — free" : " — included in the £19 pack"}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4">
+        <div className="ws-grid-3 mt-8">
+          {WHAT_NEXT.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} className="ws-card">
+                <span className="ws-icon-badge">
+                  <Icon />
+                </span>
+                <h3 className="ws-h3 mt-4">{item.title}</h3>
+                <p className="ws-muted mt-2">{item.line}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* £19 pack summary */}
+      <section className="bg-[#0C2D4D]" aria-label="The £19 pack">
+        <div className="ws-container ws-section grid items-start gap-10 lg:grid-cols-2">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">
+              The full pack
+            </p>
+            <h2 className="mt-3 text-[28px] font-bold leading-tight tracking-tight text-white sm:text-[34px]">
+              Nine pieces for £19 — paid once
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-slate-300">
+              The School SENCO letter is free for everyone — you do not need
+              the pack for it, and it is not part of the paid pack. The pack
+              is for the next steps: work, EHCP, evidence, meetings and
+              assessment prep.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/pack" className="ws-btn ws-btn-primary">
+                See what is inside the pack
+                <ArrowRightIcon className="h-5 w-5" />
+              </Link>
+              <Link
+                href="/letter-generator?letter=school"
+                className="ws-btn border border-white/40 text-white hover:border-white hover:bg-white/10"
+              >
+                Create my free SENCO letter
+              </Link>
+            </div>
+            <p className="mt-4 text-sm text-slate-400">
+              Checkout is not live yet — the pack page shows exactly what is
+              included.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+            <ul className="ws-tick-list-2">
+              {PACK_PIECES.map((piece) => (
+                <Tick key={piece} light>
+                  {piece}
+                </Tick>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Evidence Pack Builder preview */}
+      <section className="ws-container ws-section">
+        <div className="ws-card p-6 sm:p-8">
+          <div className="grid items-start gap-8 lg:grid-cols-2">
+            <div>
+              <p className="ws-eyebrow">Evidence Pack Builder</p>
+              <h2 className="ws-h2 mt-3">
+                Keep short, dated notes — a pattern appears
+              </h2>
+              <p className="ws-lead mt-3">
+                One short entry at a time is enough. Over a few weeks, your
+                notes show what is hard, and what helps — exactly what a
+                school, employer or assessor needs to see.
+              </p>
+              <Link
+                href="/evidence-pack-builder"
+                className="ws-btn ws-btn-navy mt-6"
+              >
+                Open the Evidence Pack Builder
+                <ArrowRightIcon className="h-5 w-5" />
+              </Link>
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-[#0C2D4D]">
+                The Evidence Diary has five columns:
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
+                {DIARY_COLUMNS.map((column) => (
+                  <span key={column} className="ws-chip w-full">
+                    {column}
+                  </span>
+                ))}
+              </div>
+              <p className="ws-muted mt-4">
+                A blank template you fill in yourself — nothing is
+                pre-filled for you. The builder also covers a developmental
+                timeline, a documents checklist, a school meeting script and
+                an assessment prep checklist.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Guides preview — no featured images, by design. */}
+      <section className="ws-container pb-14 sm:pb-16">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="ws-eyebrow">Guides</p>
+            <h2 className="ws-h2 mt-3">Plain-English guides for the wait</h2>
+          </div>
           <Link
-            href="/pack"
-            className="inline-block rounded-md bg-[#0E9488] px-4 py-2 font-semibold text-white"
+            href="/blog"
+            className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#0b7a70] hover:underline hover:underline-offset-4"
           >
-            See what is inside the pack →
+            Read all guides
+            <ArrowRightIcon className="h-4 w-4" />
           </Link>
-        </p>
-        <p className="mt-2 text-xs text-slate-300">
-          Checkout is not live yet — the pack page shows what is included.
-        </p>
+        </div>
+        <div className="ws-grid-3 mt-8">
+          {guides.map((post) => (
+            <Link
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              className="ws-card group flex h-full flex-col transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(12,45,77,0.12)]"
+            >
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0E9488]">
+                Guide · {post.readMinutes} min read
+              </span>
+              <span className="ws-h3 mt-2">{post.title}</span>
+              <span className="ws-muted mt-2">{post.excerpt}</span>
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px] font-semibold text-[#0b7a70]">
+                Read this guide
+                <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
       </section>
 
-      <section className="mt-12" aria-label="Trust">
-        <h2 className="text-2xl font-bold text-[#0C2D4D]">Why you can trust these letters</h2>
-        <ul className="mt-3 space-y-2 text-slate-600">
-          <li>
-            <strong className="text-slate-900">Template-based.</strong> Every letter
-            follows a fixed template with fixed legal wording. Nothing is written by
-            AI, and there is no chatbot.
-          </li>
-          <li>
-            <strong className="text-slate-900">Generated in your browser.</strong>{" "}
-            Your letter is made on your own device. Nothing you type is sent
-            anywhere, and nothing is stored.
-          </li>
-          <li>
-            <strong className="text-slate-900">Not legal advice.</strong> This is
-            general information, not legal or medical advice.
-          </li>
-          <li>
-            <strong className="text-slate-900">Letters strengthen a request.</strong>{" "}
-            A letter is allowed — never a requirement, and never a guarantee of
-            support.
-          </li>
-        </ul>
+      {/* Trust */}
+      <section className="border-y border-[#EDE6DA] bg-white">
+        <div className="ws-container ws-section">
+          <p className="ws-eyebrow">Trust</p>
+          <h2 className="ws-h2 mt-3">Why you can trust these letters</h2>
+          <div className="ws-grid-4 mt-8">
+            {TRUST_POINTS.map((point) => {
+              const Icon = point.icon;
+              return (
+                <div key={point.title} className="ws-card bg-[#FAF7F2]">
+                  <span className="ws-icon-badge">
+                    <Icon />
+                  </span>
+                  <h3 className="ws-h3 mt-4">{point.title}</h3>
+                  <p className="ws-muted mt-2">{point.line}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
-      <section className="mt-12 border-t border-slate-200 pt-6" aria-label="More tools">
-        <h2 className="text-xl font-bold text-[#0C2D4D]">More from WaitSupport</h2>
-        <ul className="mt-3 space-y-2">
-          <li>
-            <Link href="/evidence-pack-builder" className="font-semibold text-[#0E9488] hover:underline">
-              Evidence Pack Builder →
+      {/* FAQ preview */}
+      <section className="ws-container ws-section">
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_2fr]">
+          <div>
+            <p className="ws-eyebrow">FAQs</p>
+            <h2 className="ws-h2 mt-3">Questions people ask first</h2>
+            <p className="ws-lead mt-3">
+              Honest answers, including the limits of what a letter can do.
+            </p>
+            <Link href="/faqs" className="ws-btn ws-btn-ghost mt-6">
+              Read all 12 FAQs
+              <ArrowRightIcon className="h-5 w-5" />
             </Link>
-            <span className="text-sm text-slate-600">
-              {" "}— a blank evidence diary, a developmental timeline, a documents
-              checklist, a school meeting script and an assessment prep checklist.
-            </span>
-          </li>
-          <li>
-            <Link href="/blog" className="font-semibold text-[#0E9488] hover:underline">
-              Blog →
-            </Link>
-            <span className="text-sm text-slate-600">
-              {" "}— plain-English guides about waiting for assessment and asking for
-              support.
-            </span>
-          </li>
-          <li>
-            <Link href="/pack" className="font-semibold text-[#0E9488] hover:underline">
-              The £19 pack →
-            </Link>
-            <span className="text-sm text-slate-600">
-              {" "}— everything included, in one place.
-            </span>
-          </li>
-        </ul>
+          </div>
+          <div className="grid gap-3">
+            {FAQ_PREVIEW.map((item) => (
+              <details key={item.q} className="ws-card group px-6 py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#0C2D4D] [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <ChevronDownIcon className="h-5 w-5 flex-none text-[#0E9488] transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="ws-muted mt-3">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </section>
-
-      <footer className="mt-12 border-t border-slate-200 pt-4 text-sm text-slate-500">
-        <p>
-          {BRAND.name} — {BRAND.tagline} · {BRAND.domain}
-        </p>
-        <p className="mt-1">
-          This is general information, not legal or medical advice.
-        </p>
-      </footer>
     </main>
   );
 }

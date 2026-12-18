@@ -1,97 +1,102 @@
 "use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LogoMark } from "./Icons";
+
+const COLUMNS = [
+  {
+    heading: "Tools",
+    links: [
+      { href: "/letter-generator", label: "Support Letter Generator" },
+      { href: "/evidence-pack-builder", label: "Evidence Pack Builder" },
+      { href: "/pack", label: "The £19 Pack" },
+    ],
+  },
+  {
+    heading: "Learn",
+    links: [
+      { href: "/blog", label: "Guides" },
+      { href: "/faqs", label: "FAQs" },
+      { href: "/about-us", label: "About" },
+      { href: "/contact-us", label: "Contact" },
+    ],
+  },
+  {
+    heading: "Legal",
+    links: [
+      { href: "/privacy-policy", label: "Privacy Policy" },
+      { href: "/terms-and-conditions", label: "Terms and Conditions" },
+      { href: "/disclaimer", label: "Disclaimer" },
+      { href: "/cookie-policy", label: "Cookie Policy" },
+    ],
+  },
+];
 
 export default function SiteFooter() {
   const pathname = usePathname();
   // The admin panel has its own layout — never show the public footer
   // inside /admin.
   if (pathname && pathname.startsWith("/admin")) return null;
+
   return (
-    <footer className="bg-[#0C2D4D] text-slate-200">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 md:grid-cols-4">
-        <div>
-          <p className="text-lg font-bold text-white">WaitSupport</p>
-          <p className="text-sm font-semibold uppercase tracking-widest text-teal-300">Support First</p>
-          <p className="mt-3 text-sm">
-            Support letters while you wait for an autism or ADHD assessment. Support based on need,
-            not diagnosis.
+    <footer className="bg-[#0C2D4D] text-slate-300">
+      <div className="ws-container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="lg:col-span-2">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-3"
+            aria-label="WaitSupport — Support First, home"
+          >
+            <LogoMark className="h-11 w-11" />
+            <span className="leading-tight">
+              <span className="block text-xl font-bold tracking-tight text-white">
+                WaitSupport
+              </span>
+              <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-teal-300">
+                Support First
+              </span>
+            </span>
+          </Link>
+          <p className="mt-4 max-w-sm text-[15px] leading-relaxed">
+            Support letters while you wait for an autism or ADHD assessment.
+            Support based on need, not diagnosis — and nothing you type into
+            a letter is stored.
           </p>
         </div>
-        <div>
-          <p className="font-semibold text-white">Tools</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li>
-              <Link href="/" className="hover:underline">
-                Support Letter Generator
-              </Link>
-            </li>
-            <li>
-              <Link href="/evidence-pack-builder" className="hover:underline">
-                Evidence Pack Builder
-              </Link>
-            </li>
-            <li>
-              <Link href="/pack" className="hover:underline">
-                Full Pack £19
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p className="font-semibold text-white">Learn</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li>
-              <Link href="/blog" className="hover:underline">
-                Guides
-              </Link>
-            </li>
-            <li>
-              <Link href="/faqs" className="hover:underline">
-                FAQs
-              </Link>
-            </li>
-            <li>
-              <Link href="/about-us" className="hover:underline">
-                About
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p className="font-semibold text-white">Legal</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li>
-              <Link href="/privacy-policy" className="hover:underline">
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms-and-conditions" className="hover:underline">
-                Terms and Conditions
-              </Link>
-            </li>
-            <li>
-              <Link href="/disclaimer" className="hover:underline">
-                Disclaimer
-              </Link>
-            </li>
-            <li>
-              <Link href="/cookie-policy" className="hover:underline">
-                Cookie Policy
-              </Link>
-            </li>
-          </ul>
-        </div>
+
+        {COLUMNS.map((column) => (
+          <nav key={column.heading} aria-label={column.heading}>
+            <p className="text-sm font-bold uppercase tracking-wider text-white">
+              {column.heading}
+            </p>
+            <ul className="mt-4 space-y-2.5 text-[15px]">
+              {column.links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="transition-colors hover:text-white hover:underline hover:underline-offset-4"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
+
       <div className="border-t border-white/15">
-        <div className="mx-auto max-w-6xl px-4 py-5 text-sm">
+        <div className="ws-container py-6 text-sm leading-relaxed">
           <p>
-            WaitSupport is not affiliated with the NHS. This site is general information, not legal
-            or medical advice. Letters strengthen a request — they are allowed, never a requirement,
-            and never a guarantee of support.
+            WaitSupport is not affiliated with the NHS. This site is general
+            information, not legal or medical advice. A letter strengthens a
+            request — it is allowed, never legally required, and never a
+            guarantee of support.
           </p>
-          <p className="mt-2 text-slate-400">© 2026 WaitSupport</p>
+          <p className="mt-3 text-slate-400">
+            © {new Date().getFullYear()} WaitSupport — Support First
+          </p>
         </div>
       </div>
     </footer>

@@ -39,7 +39,7 @@ export default function RootLayout({ children }) {
   const lang = short === "en" ? "en-GB" : fullCodeForShort(short);
   return (
     <html lang={lang}>
-      <body className={`${openSans.className} min-h-screen bg-slate-50 text-slate-900 antialiased`}>
+      <body className={`${openSans.className} min-h-screen bg-[#FAF7F2] text-slate-800 antialiased`}>
         <SiteHeader />
         {children}
         <SiteFooter />

@@ -6,9 +6,11 @@ export const metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <article className="content-html">
-        <h1>Cookie Policy</h1>
+    <main className="ws-container">
+      <section className="ws-section">
+      <article className="ws-card content-html" style={{ maxWidth: "52rem", marginInline: "auto" }}>
+        <p className="ws-eyebrow">Cookies</p>
+        <h1 className="ws-h1">Cookie Policy</h1>
         <p>Last updated: 5 December 2026.</p>
         <p>
           A cookie is a small file stored on your device when you visit a website. This policy
@@ -55,6 +57,7 @@ export default function CookiePolicyPage() {
           date at the top.
         </p>
       </article>
+      </section>
     </main>
   );
 }

@@ -10,12 +10,18 @@ export const metadata = {
 export default function ContactUsPage({ searchParams }) {
   const submitted = searchParams?.submitted === "1";
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <article className="content-html">
-        <h1>Contact Us</h1>
+    <main className="ws-container">
+      <section className="ws-section">
+      <article className="ws-card content-html" style={{ maxWidth: "52rem", marginInline: "auto" }}>
+        <p className="ws-eyebrow">Contact</p>
+        <h1 className="ws-h1">Contact Us</h1>
         <p>
           Use the form below to get in touch. We read every message, and we reply to questions
           about the letters, the pack, and the site.
+        </p>
+        <p className="ws-notice ws-notice-amber">
+          Our contact email address will be shown here at launch. Until then, you can
+          prepare your message in the form below — nothing is sent anywhere yet.
         </p>
         <h2>What to contact us about</h2>
         <ul>
@@ -36,16 +42,16 @@ export default function ContactUsPage({ searchParams }) {
       {submitted && (
         <p
           role="status"
-          className="mb-6 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900"
+          className="ws-notice ws-notice-amber" style={{ marginTop: "1.5rem" }}
         >
           This form is not connected yet — email will be added at launch.
         </p>
       )}
 
-      <form method="get" action="/contact-us" className="rounded-lg border border-slate-200 bg-white p-5">
+      <form method="get" action="/contact-us" className="ws-card" style={{ marginTop: "1.5rem", maxWidth: "52rem", marginInline: "auto" }}>
         <input type="hidden" name="submitted" value="1" />
         <div className="mb-4">
-          <label htmlFor="contact-name" className="mb-1 block text-sm font-semibold text-slate-700">
+          <label htmlFor="contact-name" className="ws-label">
             Your name
           </label>
           <input
@@ -54,11 +60,11 @@ export default function ContactUsPage({ searchParams }) {
             type="text"
             required
             autoComplete="name"
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+            className="ws-input"
           />
         </div>
         <div className="mb-4">
-          <label htmlFor="contact-email" className="mb-1 block text-sm font-semibold text-slate-700">
+          <label htmlFor="contact-email" className="ws-label">
             Your email
           </label>
           <input
@@ -67,11 +73,11 @@ export default function ContactUsPage({ searchParams }) {
             type="email"
             required
             autoComplete="email"
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+            className="ws-input"
           />
         </div>
         <div className="mb-4">
-          <label htmlFor="contact-message" className="mb-1 block text-sm font-semibold text-slate-700">
+          <label htmlFor="contact-message" className="ws-label">
             Your message
           </label>
           <textarea
@@ -79,20 +85,21 @@ export default function ContactUsPage({ searchParams }) {
             name="message"
             rows={6}
             required
-            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+            className="ws-input"
           />
         </div>
         <button
           type="submit"
-          className="rounded-md bg-[#0E9488] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0b7a70]"
+          className="ws-btn ws-btn-primary"
         >
           Send message
         </button>
-        <p className="mt-3 text-xs text-slate-500">
-          This form does not send anything yet. No message leaves your browser until an email
-          address is connected at launch.
+        <p className="ws-notice" style={{ marginTop: "1rem" }}>
+          This form does not send anything yet. No message leaves your browser until
+          our contact email address is connected and shown here at launch.
         </p>
       </form>
+      </section>
     </main>
   );
 }

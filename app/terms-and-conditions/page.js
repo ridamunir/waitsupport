@@ -8,9 +8,11 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <article className="content-html">
-        <h1>Terms and Conditions</h1>
+    <main className="ws-container">
+      <section className="ws-section">
+      <article className="ws-card content-html" style={{ maxWidth: "52rem", marginInline: "auto" }}>
+        <p className="ws-eyebrow">Terms</p>
+        <h1 className="ws-h1">Terms and Conditions</h1>
         <p>Last updated: 5 December 2026.</p>
         <p>
           By using WaitSupport, you agree to these terms. Please read them. They are written in
@@ -93,6 +95,7 @@ export default function TermsPage() {
           this page and change the date at the top.
         </p>
       </article>
+      </section>
     </main>
   );
 }

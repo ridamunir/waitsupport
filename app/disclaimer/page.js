@@ -6,9 +6,11 @@ export const metadata = {
 
 export default function DisclaimerPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <article className="content-html">
-        <h1>Disclaimer</h1>
+    <main className="ws-container">
+      <section className="ws-section">
+      <article className="ws-card content-html" style={{ maxWidth: "52rem", marginInline: "auto" }}>
+        <p className="ws-eyebrow">Disclaimer</p>
+        <h1 className="ws-h1">Disclaimer</h1>
         <p>Last updated: 5 December 2026.</p>
         <p>
           WaitSupport is general information. It is not legal advice, and it is not medical advice.
@@ -64,6 +66,7 @@ export default function DisclaimerPage() {
           by a qualified professional, follow the professional&apos;s advice.
         </p>
       </article>
+      </section>
     </main>
   );
 }

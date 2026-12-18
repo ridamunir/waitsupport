@@ -28,29 +28,71 @@ export default function BlogPostPage({ params }) {
   if (!post) notFound();
   const related = BLOGS.filter((p) => p.slug !== post.slug);
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <p className="mb-2 text-sm text-slate-500">
-        {formatDate(post.date)} · {post.readMinutes} min read
-      </p>
-      <h1 className="mb-6 text-3xl font-bold text-[#0C2D4D]">{post.title}</h1>
-      <article className="content-html" dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
-      {/* AdSense slot — add your publisher code here after organic proof */}
-      <hr className="my-10 border-slate-200" />
-      <h2 className="mb-4 text-xl font-bold text-[#0C2D4D]">Related guides</h2>
-      <ul className="space-y-2">
-        {related.map((item) => (
-          <li key={item.slug}>
-            <Link href={`/blog/${item.slug}`} className="text-[#0E9488] hover:underline">
-              {item.title}
+    <main className="ws-container">
+      <section className="ws-section">
+        <p>
+          <Link href="/blog" className="ws-btn ws-btn-ghost">
+            ← Back to guides
+          </Link>
+        </p>
+
+        {/* No featured image — clean article design (Approved Design v1). */}
+        <article className="ws-card" style={{ marginTop: "1.5rem", maxWidth: "52rem", marginInline: "auto" }}>
+          <p className="ws-eyebrow">
+            Guide · {formatDate(post.date)} · {post.readMinutes} min read
+          </p>
+          <h1 className="ws-h1">{post.title}</h1>
+          <div
+            className="content-html"
+            dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
+          />
+          {/* AdSense slot — add your publisher code here after organic proof.
+              AdSense only ever belongs on blog/guide pages like this one,
+              never on the letter generator. No live ad code yet. */}
+          <p className="ws-notice" style={{ marginTop: "1.5rem" }}>
+            This guide is general information, not legal or medical advice. A letter
+            strengthens a request — it is allowed, never a requirement, and never a
+            guarantee of support.
+          </p>
+        </article>
+
+        <div className="ws-card" style={{ marginTop: "1.5rem", textAlign: "center" }}>
+          <h2 className="ws-h2" style={{ marginTop: 0 }}>
+            Ask for support while you wait
+          </h2>
+          <p>
+            Your first School SENCO letter is free, in exchange for an email address.
+          </p>
+          <p style={{ marginTop: "1rem" }}>
+            <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
+              Get my free School SENCO letter
             </Link>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-8">
-        <Link href="/blog" className="text-[#0E9488] hover:underline">
-          ← All guides
-        </Link>
-      </p>
+          </p>
+        </div>
+
+        <section aria-label="Related guides" style={{ marginTop: "2.5rem" }}>
+          <p className="ws-eyebrow">Keep reading</p>
+          <h2 className="ws-h2">Related guides</h2>
+          <div className="ws-grid-2" style={{ marginTop: "1rem" }}>
+            {related.map((item) => (
+              <article key={item.slug} className="ws-card">
+                <p className="ws-eyebrow" style={{ marginBottom: "0.5rem" }}>
+                  {formatDate(item.date)} · {item.readMinutes} min read
+                </p>
+                <h3 style={{ marginTop: 0 }}>
+                  <Link href={`/blog/${item.slug}`}>{item.title}</Link>
+                </h3>
+                <p>{item.excerpt}</p>
+              </article>
+            ))}
+          </div>
+          <p style={{ marginTop: "1.5rem" }}>
+            <Link href="/blog" className="ws-btn ws-btn-ghost">
+              ← All guides
+            </Link>
+          </p>
+        </section>
+      </section>
     </main>
   );
 }

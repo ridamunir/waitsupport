@@ -17,29 +17,49 @@ function formatDate(iso) {
 
 export default function BlogListPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="mb-2 text-3xl font-bold text-[#0C2D4D]">Guides</h1>
-      <p className="mb-8 text-slate-600">
-        Plain-English guides for while you wait. General information, not legal or medical advice.
-      </p>
-      <ul className="space-y-6">
-        {BLOGS.map((post) => (
-          <li key={post.slug} className="rounded-lg border border-slate-200 bg-white p-5">
-            <h2 className="text-xl font-bold">
-              <Link
-                href={`/blog/${post.slug}`}
-                className="text-[#0C2D4D] hover:text-[#0E9488] hover:underline"
-              >
-                {post.title}
-              </Link>
-            </h2>
-            <p className="mt-2 text-slate-600">{post.excerpt}</p>
-            <p className="mt-3 text-sm text-slate-500">
-              {formatDate(post.date)} · {post.readMinutes} min read
-            </p>
-          </li>
-        ))}
-      </ul>
+    <main className="ws-container">
+      <section className="ws-section">
+        <p className="ws-eyebrow">Guides</p>
+        <h1 className="ws-h1">Guides for while you wait</h1>
+        <p className="ws-lead">
+          Plain-English guides for while you wait for an autism or ADHD assessment.
+          General information, not legal or medical advice.
+        </p>
+
+        <div className="ws-grid-2" style={{ marginTop: "2rem" }}>
+          {BLOGS.map((post) => (
+            <article key={post.slug} className="ws-card">
+              <p className="ws-eyebrow" style={{ marginBottom: "0.5rem" }}>
+                {formatDate(post.date)} · {post.readMinutes} min read
+              </p>
+              <h2 className="ws-h2" style={{ marginTop: 0 }}>
+                <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+              </h2>
+              <p>{post.excerpt}</p>
+              <p style={{ marginTop: "1rem" }}>
+                <Link href={`/blog/${post.slug}`} className="ws-btn ws-btn-ghost">
+                  Read guide →
+                </Link>
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <div className="ws-card" style={{ marginTop: "2rem", textAlign: "center" }}>
+          <h2 className="ws-h2" style={{ marginTop: 0 }}>
+            Need to ask for support now?
+          </h2>
+          <p>
+            Your first School SENCO letter is free — support is based on need, not a
+            diagnosis.
+          </p>
+          <p style={{ marginTop: "1rem" }}>
+            <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
+              Get my free School SENCO letter
+            </Link>
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
