@@ -29,7 +29,7 @@ export default function AdminLoginPage() {
         body: JSON.stringify({ email, password }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Login failed");
+      if (!res.ok) throw new Error(data.error || "Sign in failed");
       router.push("/admin");
       router.refresh();
     } catch (err) {
@@ -40,14 +40,26 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-sm rounded-lg border bg-white p-6 shadow-sm">
-      <h1 className="mb-1 text-2xl font-bold">Admin Login</h1>
+    <div className="mx-auto w-full max-w-sm rounded-2xl border border-[#E9E1D3] bg-white p-7 shadow-[0_8px_28px_rgba(12,45,77,0.10)]">
+      <div className="mb-6 flex items-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.svg" alt="" width="44" height="44" className="h-11 w-11" />
+        <span>
+          <span className="block text-lg font-bold leading-tight text-[#0C2D4D]">
+            WaitSupport
+          </span>
+          <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#0E9488]">
+            Support First
+          </span>
+        </span>
+      </div>
+      <h1 className="mb-1 text-2xl font-bold text-[#0C2D4D]">Admin sign in</h1>
       <p className="mb-6 text-sm text-slate-500">
-        Log in with your email (Gmail) and password.
+        Sign in with your admin email and password.
       </p>
       {!configured && (
         <div className="mb-4 rounded-md bg-amber-100 px-3 py-2 text-sm font-medium text-amber-900">
-          Supabase is not connected. Add the Supabase environment variables first (see DEPLOY.md). Login is not possible until then.
+          Sign-in is not available right now. Please try again later.
         </div>
       )}
       {error && <div className="mb-4 rounded-md bg-red-100 px-3 py-2 text-sm text-red-800">{error}</div>}
@@ -59,8 +71,8 @@ export default function AdminLoginPage() {
             required
             autoFocus
             autoComplete="email"
-            placeholder="you@gmail.com"
-            className="mt-1 w-full rounded-md border px-3 py-2"
+            placeholder="Your admin email"
+            className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 focus:border-[#0E9488] focus:outline-none focus:ring-2 focus:ring-[#0E9488]/30"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -71,18 +83,15 @@ export default function AdminLoginPage() {
             type="password"
             required
             autoComplete="current-password"
-            className="mt-1 w-full rounded-md border px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 focus:border-[#0E9488] focus:outline-none focus:ring-2 focus:ring-[#0E9488]/30"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
         </label>
-        <button type="submit" disabled={loading} className="w-full rounded-md bg-slate-900 py-2 text-sm font-medium text-white disabled:opacity-50">
-          {loading ? "Logging in..." : "Login"}
+        <button type="submit" disabled={loading} className="w-full rounded-xl bg-[#0E9488] py-3 text-[15px] font-semibold text-white shadow-[0_2px_10px_rgba(14,148,136,0.35)] transition hover:bg-[#0b7a70] disabled:opacity-50">
+          {loading ? "Signing in..." : "Sign in"}
         </button>
       </form>
-      <p className="mt-4 text-xs text-slate-400">
-        Logging in for the first time? See &ldquo;How to create the first admin&rdquo; in DEPLOY.md.
-      </p>
     </div>
   );
 }

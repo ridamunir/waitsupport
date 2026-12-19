@@ -210,7 +210,8 @@ export default function HomePage() {
     <main>
       {/* Compact hero — the generator lives on its own page. */}
       <section className="ws-container pb-10 pt-10 sm:pt-14">
-        <div className="max-w-3xl">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+        <div className="min-w-0">
           <p className="ws-eyebrow">Support First</p>
           <h1 className="ws-h1 mt-3">
             Support letters while you wait for an autism or ADHD assessment
@@ -234,12 +235,66 @@ export default function HomePage() {
               See the £19 pack
             </Link>
           </div>
-          <ul className="ws-tick-list mt-7 sm:grid-cols-3">
-            {HERO_TICKS.map((tick) => (
-              <Tick key={tick}>{tick}</Tick>
-            ))}
-          </ul>
         </div>
+
+        {/* Floating letter preview — Approved Design v1 hero right side. */}
+        <div className="min-w-0 px-2 pb-3 pt-1 lg:px-0">
+          <div className="ws-hero-letter" aria-label="Preview of the free School SENCO letter">
+            <div className="flex items-start justify-between gap-3">
+              <span className="flex items-center gap-2.5">
+                <span className="ws-icon-badge">
+                  <MailIcon />
+                </span>
+                <span>
+                  <span className="block text-[15px] font-bold leading-tight text-[#0C2D4D]">
+                    School SENCO Letter
+                  </span>
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-[#0E9488]">
+                    WaitSupport — Support First
+                  </span>
+                </span>
+              </span>
+              <span className="ws-badge ws-badge-free">Free</span>
+            </div>
+            <div className="mt-5 space-y-3 text-[15px] leading-relaxed text-slate-700">
+              <p>Dear SENCO,</p>
+              <p className="font-bold text-[#0C2D4D]">
+                Subject: Request for SEN support for my child
+              </p>
+              <p>
+                I am writing to ask for SEN support for my child. My child is
+                waiting for an autism or ADHD assessment, and needs support
+                now, while we wait.
+              </p>
+              <p className="rounded-xl border-l-4 border-[#0E9488] bg-[#E6F4F2]/70 px-3.5 py-2.5 font-medium text-slate-800">
+                Under the SEND Code of Practice and the Children and Families
+                Act 2014, SEN support should be provided based on need, not a
+                diagnosis.
+              </p>
+              <p>
+                I am asking the school to put SEN support in place now, and to
+                meet with me to agree that support.
+              </p>
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C2D4D] px-3 py-1.5 text-xs font-bold text-white">
+                <CalendarIcon className="h-3.5 w-3.5" />
+                Review date agreed
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFE8E2] bg-[#E6F4F2] px-3 py-1.5 text-xs font-bold text-[#0b7a70]">
+                <CheckIcon className="h-3.5 w-3.5" />
+                Editable before you send
+              </span>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <ul className="ws-tick-row mt-10 border-t border-[#EDE6DA] pt-6">
+          {HERO_TICKS.map((tick) => (
+            <Tick key={tick}>{tick}</Tick>
+          ))}
+        </ul>
       </section>
 
       {/* Four letter cards, directly under the hero. */}

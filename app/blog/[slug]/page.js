@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BLOGS } from "@/lib/blogs";
+import { ArrowRightIcon } from "@/components/Icons";
 
 export function generateStaticParams() {
   return BLOGS.map((post) => ({ slug: post.slug }));
@@ -30,68 +31,78 @@ export default function BlogPostPage({ params }) {
   return (
     <main className="ws-container">
       <section className="ws-section">
-        <p>
-          <Link href="/blog" className="ws-btn ws-btn-ghost">
-            ← Back to guides
+        {/* One aligned article column: back link, article, CTA and
+            related guides all share the same width and left edge. */}
+        <div className="mx-auto max-w-3xl">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#0b7a70] hover:underline hover:underline-offset-4"
+          >
+            <span aria-hidden="true">←</span> All guides
           </Link>
-        </p>
 
-        {/* No featured image — clean article design (Approved Design v1). */}
-        <article className="ws-card" style={{ marginTop: "1.5rem", maxWidth: "52rem", marginInline: "auto" }}>
-          <p className="ws-eyebrow">
-            Guide · {formatDate(post.date)} · {post.readMinutes} min read
-          </p>
-          <h1 className="ws-h1">{post.title}</h1>
-          <div
-            className="content-html"
-            dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
-          />
-          {/* AdSense slot — add your publisher code here after organic proof.
-              AdSense only ever belongs on blog/guide pages like this one,
-              never on the letter generator. No live ad code yet. */}
-          <p className="ws-notice" style={{ marginTop: "1.5rem" }}>
-            This guide is general information, not legal or medical advice. A letter
-            strengthens a request — it is allowed, never a requirement, and never a
-            guarantee of support.
-          </p>
-        </article>
+          {/* No featured image — clean article design (Approved Design v1). */}
+          <article className="ws-card mt-5 p-6 sm:p-10">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#0E9488]">
+              Guide · {formatDate(post.date)} · {post.readMinutes} min read
+            </p>
+            <h1 className="mt-3 text-[32px] font-bold leading-[1.15] tracking-tight text-[#0C2D4D] sm:text-[40px]">
+              {post.title}
+            </h1>
+            <p className="ws-lead mt-4">{post.excerpt}</p>
+            <div
+              className="content-html mt-6"
+              dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
+            />
+            {/* AdSense slot — add your publisher code here after organic proof.
+                AdSense only ever belongs on blog/guide pages like this one,
+                never on the letter generator. No live ad code yet. */}
+            <p className="ws-notice mt-8">
+              This guide is general information, not legal or medical advice. A
+              letter strengthens a request — it is allowed, never a
+              requirement, and never a guarantee of support.
+            </p>
+          </article>
 
-        <div className="ws-card" style={{ marginTop: "1.5rem", textAlign: "center" }}>
-          <h2 className="ws-h2" style={{ marginTop: 0 }}>
-            Ask for support while you wait
-          </h2>
-          <p>
-            Your first School SENCO letter is free, in exchange for an email address.
-          </p>
-          <p style={{ marginTop: "1rem" }}>
-            <Link href="/letter-generator?letter=school" className="ws-btn ws-btn-primary">
+          <div className="ws-card mt-6 p-6 text-center sm:p-8">
+            <h2 className="ws-h2">Ask for support while you wait</h2>
+            <p className="ws-lead mx-auto mt-3 max-w-xl">
+              Your first School SENCO letter is free, in exchange for an email
+              address.
+            </p>
+            <Link
+              href="/letter-generator?letter=school"
+              className="ws-btn ws-btn-primary mt-6"
+            >
               Get my free School SENCO letter
+              <ArrowRightIcon className="h-5 w-5" />
             </Link>
-          </p>
-        </div>
-
-        <section aria-label="Related guides" style={{ marginTop: "2.5rem" }}>
-          <p className="ws-eyebrow">Keep reading</p>
-          <h2 className="ws-h2">Related guides</h2>
-          <div className="ws-grid-2" style={{ marginTop: "1rem" }}>
-            {related.map((item) => (
-              <article key={item.slug} className="ws-card">
-                <p className="ws-eyebrow" style={{ marginBottom: "0.5rem" }}>
-                  {formatDate(item.date)} · {item.readMinutes} min read
-                </p>
-                <h3 style={{ marginTop: 0 }}>
-                  <Link href={`/blog/${item.slug}`}>{item.title}</Link>
-                </h3>
-                <p>{item.excerpt}</p>
-              </article>
-            ))}
           </div>
-          <p style={{ marginTop: "1.5rem" }}>
-            <Link href="/blog" className="ws-btn ws-btn-ghost">
-              ← All guides
-            </Link>
-          </p>
-        </section>
+
+          <section aria-label="Related guides" className="mt-12">
+            <p className="ws-eyebrow">Keep reading</p>
+            <h2 className="ws-h2 mt-3">Related guides</h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              {related.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/blog/${item.slug}`}
+                  className="ws-card group flex h-full flex-col transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(12,45,77,0.12)]"
+                >
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#0E9488]">
+                    Guide · {item.readMinutes} min read
+                  </span>
+                  <span className="ws-h3 mt-2">{item.title}</span>
+                  <span className="ws-muted mt-2">{item.excerpt}</span>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px] font-semibold text-[#0b7a70]">
+                    Read this guide
+                    <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
       </section>
     </main>
   );

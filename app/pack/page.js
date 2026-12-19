@@ -71,7 +71,7 @@ export default function PackPage() {
 
       <section className="ws-section" style={{ paddingTop: 0 }} aria-label="What is inside">
         <p className="ws-eyebrow">What is inside</p>
-        <h2 className="ws-h2">The free letter, plus the £19 pack</h2>
+        <h2 className="ws-h2 mt-3">What is inside the pack</h2>
         <p>
           The School SENCO letter below is free for everyone and is not part of the
           paid pack. Everything marked as included is in the £19 pack.
@@ -79,16 +79,8 @@ export default function PackPage() {
         <div className="ws-grid-2" style={{ marginTop: "1.5rem" }}>
           {PACK_ITEMS.map((item) => (
             <article key={item.id} className="ws-card">
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  alignItems: "flex-start",
-                  justifyContent: "space-between",
-                  gap: "0.5rem",
-                }}
-              >
-                <h3 style={{ marginTop: 0 }}>{item.title}</h3>
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="ws-h3 min-w-0">{item.title}</h3>
                 {item.free ? (
                   <span className="ws-badge ws-badge-free">Free for everyone</span>
                 ) : (
@@ -129,7 +121,7 @@ export default function PackPage() {
         </p>
         <div className="ws-grid-3" style={{ marginTop: "1.5rem" }}>
           <article className="ws-card">
-            <h3 style={{ marginTop: 0 }}>Evidence Diary</h3>
+            <h3 className="ws-h3">Evidence Diary</h3>
             <p>
               A blank diary template you fill in yourself. Five columns: When, Where,
               What happened, What it affected, What helped. One labelled teaching
@@ -137,7 +129,7 @@ export default function PackPage() {
             </p>
           </article>
           <article className="ws-card">
-            <h3 style={{ marginTop: 0 }}>Developmental Timeline</h3>
+            <h3 className="ws-h3">Developmental Timeline</h3>
             <p>Write-in prompts for each stage, in your own words:</p>
             <ul className="ws-tick-list">
               {TIMELINE_PROMPTS.map((p) => (
@@ -149,7 +141,7 @@ export default function PackPage() {
             </ul>
           </article>
           <article className="ws-card">
-            <h3 style={{ marginTop: 0 }}>Documents Checklist</h3>
+            <h3 className="ws-h3">Documents Checklist</h3>
             <p>A tick list of documents to gather:</p>
             <ul className="ws-tick-list">
               {DOCUMENTS_CHECKLIST.map((d) => (

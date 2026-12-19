@@ -154,7 +154,7 @@
 
   .ws-tick {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
     font-size: 16px;
     font-weight: 400;
@@ -169,7 +169,7 @@
     justify-content: center;
     width: 24px;
     height: 24px;
-    margin-top: 1px;
+    margin-top: 0;
     border-radius: 9999px;
     background-color: var(--ws-teal-50);
     color: var(--ws-teal);
@@ -178,6 +178,52 @@
   .ws-tick-icon svg {
     width: 14px;
     height: 14px;
+  }
+
+  /* Hero / generator intro tick row: one aligned row on desktop with
+     no orphan wrap, clean stack on mobile. */
+  .ws-tick-row {
+    display: grid;
+    gap: 10px 28px;
+  }
+
+  @media (min-width: 1024px) {
+    .ws-tick-row {
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+    }
+
+    .ws-tick-row .ws-tick {
+      white-space: nowrap;
+      font-size: 15px;
+    }
+  }
+
+  /* Hero letter preview card (Approved Design v1) */
+  .ws-hero-letter {
+    position: relative;
+    border-radius: 20px;
+    border: 1px solid var(--ws-border);
+    background: #ffffff;
+    padding: 26px 26px 22px;
+    box-shadow: 0 24px 48px rgba(12, 45, 77, 0.14), 0 4px 12px rgba(12, 45, 77, 0.08);
+    transform: rotate(1.2deg);
+  }
+
+  .ws-hero-letter::before {
+    content: "";
+    position: absolute;
+    inset: 10px -8px -10px 14px;
+    z-index: -1;
+    border-radius: 20px;
+    background: var(--ws-teal-50);
+    transform: rotate(-2deg);
+  }
+
+  @media (max-width: 1023px) {
+    .ws-hero-letter {
+      transform: rotate(0.6deg);
+    }
   }
 
   /* Notices */

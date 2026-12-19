@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getPageBySlug, getSubPages, getTranslations, getRequestLang, isConfigured, getLanguages, redirectDefaultVariantPrefix } from "@/lib/data";
 import { pageMetadata, isLanguageEnabled } from "@/lib/languages";
 import PublicPage, { DemoBanner } from "@/components/PublicPage";
+import { siteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +10,7 @@ export async function generateStaticParams() {
   return [];
 }
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+const BASE = siteUrl();
 
 // One route serves every language: middleware rewrites /es/<slug> to
 // /<slug> with x-lang=es, so params.slug is always the page's OWN slug
@@ -25,7 +26,7 @@ async function load(params) {
 
 export async function generateMetadata({ params }) {
   const found = await load(params);
-  if (!found) return { title: "Not found" };
+  if (!found) return { title: "Not found — WaitSupport" };
   const translations = await getTranslations(found.page.translation_group_id || found.page.id);
   const languages = await getLanguages();
   return pageMetadata(found.page, translations, BASE, languages);

@@ -17,7 +17,8 @@ const NAV_LINKS = [
 ];
 
 const CTA_HREF = "/letter-generator?letter=school";
-const CTA_LABEL = "Create my free SENCO letter";
+// Demo header CTA label (Approved Design v1 screenshot).
+const CTA_LABEL = "Free SENCO letter";
 
 function isActive(pathname, href) {
   if (!pathname) return false;
@@ -67,7 +68,7 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-4 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
           {NAV_LINKS.map((link) => {
             const active = isActive(pathname, link.href);
             return (
@@ -75,9 +76,9 @@ export default function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap rounded-lg px-1 py-1 text-[13.5px] transition-colors hover:text-[#0b7a70] ${
+                className={`ws-nav-pill whitespace-nowrap rounded-full px-3 py-2 text-[13.5px] transition-colors duration-150 hover:bg-[#0C2D4D] hover:text-white focus-visible:bg-[#0C2D4D] focus-visible:text-white ${
                   active
-                    ? "font-bold text-[#0C2D4D] underline decoration-[#0E9488] decoration-2 underline-offset-8"
+                    ? "bg-[#0C2D4D] font-bold text-white"
                     : "font-medium text-slate-600"
                 }`}
               >
@@ -128,9 +129,9 @@ export default function SiteHeader() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`rounded-xl px-3 py-2.5 text-[15px] transition-colors hover:bg-[#E6F4F2] hover:text-[#0b7a70] ${
+                  className={`ws-nav-pill rounded-full px-4 py-2.5 text-[15px] transition-colors duration-150 hover:bg-[#0C2D4D] hover:text-white focus-visible:bg-[#0C2D4D] focus-visible:text-white ${
                     active
-                      ? "bg-[#E6F4F2] font-bold text-[#0C2D4D]"
+                      ? "bg-[#0C2D4D] font-bold text-white"
                       : "font-medium text-slate-700"
                   }`}
                 >

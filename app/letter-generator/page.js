@@ -24,7 +24,7 @@ export default function LetterGeneratorPage({ searchParams }) {
   return (
     <main>
       <section className="ws-container pb-8 pt-10 sm:pt-14">
-        <div className="max-w-3xl">
+        <div className="max-w-4xl">
           <p className="ws-eyebrow">Support Letter Generator</p>
           <h1 className="ws-h1 mt-3">Create your letter here</h1>
           <p className="ws-lead mt-4">
@@ -33,7 +33,7 @@ export default function LetterGeneratorPage({ searchParams }) {
             email address. The other letters are part of the £19 pack — you
             can preview them here, but checkout is not live yet.
           </p>
-          <ul className="ws-tick-list mt-6 sm:grid-cols-3">
+          <ul className="ws-tick-row mt-6">
             {TICKS.map((tick) => (
               <li key={tick} className="ws-tick">
                 <span className="ws-tick-icon" aria-hidden="true">

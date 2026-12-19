@@ -166,6 +166,8 @@ export default function LetterGenerator({ initialLetter = "school" }) {
   const selectedType = LETTER_TYPES.find((t) => t.id === letterType) || LETTER_TYPES[0];
   const conditionData = CONDITIONS[condition] || CONDITIONS.autism;
   const isFree = selectedType.free;
+  const exportUnlocked =
+    isFree && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) && consent;
 
   const generated = useMemo(() => {
     try {
@@ -231,6 +233,14 @@ export default function LetterGenerator({ initialLetter = "school" }) {
     if (id === "workplace") setForWho("adult");
     if (id === "school" || id === "ehcp") setForWho("child");
     setEditStarted(false);
+    // Clear any stale status (e.g. a paid-lock message) immediately,
+    // and keep the URL in sync with the chosen letter.
+    setStatus("");
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("letter", id);
+      window.history.replaceState(null, "", url.toString());
+    }
     markUpdated();
   }
 
@@ -673,8 +683,10 @@ export default function LetterGenerator({ initialLetter = "school" }) {
                 ))}
               </div>
               <p className="mt-2 text-sm text-slate-600" aria-live="polite">
-                {difficulties.length} difficulties and {adjustments.length} adjustments
-                ticked.
+                {difficulties.length}{" "}
+                {difficulties.length === 1 ? "difficulty" : "difficulties"} and{" "}
+                {adjustments.length}{" "}
+                {adjustments.length === 1 ? "adjustment" : "adjustments"} ticked.
               </p>
             </fieldset>
           </div>
@@ -857,10 +869,10 @@ export default function LetterGenerator({ initialLetter = "school" }) {
         <aside
           ref={previewRef}
           aria-label="Live letter preview"
-          className="scroll-mt-24 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1"
+          className="scroll-mt-24 lg:sticky lg:top-24"
         >
-          <div className="ws-card p-5 sm:p-6">
-            <div className="flex items-start justify-between gap-3">
+          <div className="ws-card flex flex-col p-5 sm:p-6 lg:max-h-[calc(100vh-7.5rem)]">
+            <div className="flex shrink-0 items-start justify-between gap-3">
               <div>
                 <p className="ws-eyebrow">Live preview</p>
                 <h3 className="text-lg font-bold text-[#0C2D4D]">
@@ -903,7 +915,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
             )}
 
             {generated ? (
-              <div className="mt-4 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 text-[15px] leading-relaxed text-slate-800 shadow-sm">
+              <div className="mt-4 space-y-4 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 text-[15px] leading-relaxed text-slate-800 shadow-sm lg:min-h-0 lg:flex-1">
                 {visibleBlocks.map(renderBlock)}
 
                 {!isFree && (
@@ -938,7 +950,7 @@ export default function LetterGenerator({ initialLetter = "school" }) {
             )}
 
             {isFree && (
-              <div className="mt-5 rounded-2xl border border-teal-200 bg-teal-50 p-4">
+              <div className="mt-5 shrink-0 rounded-2xl border border-teal-200 bg-teal-50 p-4">
                 <p className="flex items-center gap-2 font-bold text-[#0C2D4D]">
                   <MailIcon className="h-5 w-5 text-[#0E9488]" />
                   Get your free letter
@@ -982,28 +994,53 @@ export default function LetterGenerator({ initialLetter = "school" }) {
               </div>
             )}
 
-            <div className="mt-4 flex flex-wrap gap-3">
-              <button type="button" onClick={handleCopy} className="ws-btn ws-btn-primary inline-flex items-center gap-2">
-                {isFree ? <CopyIcon className="h-4 w-4" /> : <LockIcon className="h-4 w-4" />}
-                Copy
-              </button>
-              <button type="button" onClick={handleDownloadPdf} className="ws-btn ws-btn-navy inline-flex items-center gap-2">
-                {isFree ? (
-                  <DownloadIcon className="h-4 w-4" />
-                ) : (
-                  <LockIcon className="h-4 w-4" />
-                )}
-                Download PDF
-              </button>
-              <button type="button" onClick={handleDownloadWord} className="ws-btn ws-btn-navy inline-flex items-center gap-2">
-                {isFree ? (
-                  <DownloadIcon className="h-4 w-4" />
-                ) : (
-                  <LockIcon className="h-4 w-4" />
-                )}
-                Download Word
-              </button>
+            <div className="mt-4 grid grid-cols-3 gap-2.5">
+              {[
+                { label: "Copy", onClick: handleCopy, icon: CopyIcon, primary: true },
+                { label: "PDF", onClick: handleDownloadPdf, icon: DownloadIcon },
+                { label: "Word", onClick: handleDownloadWord, icon: DownloadIcon },
+              ].map((btn) => {
+                const BtnIcon = btn.icon;
+                const locked = !exportUnlocked;
+                return (
+                  <button
+                    key={btn.label}
+                    type="button"
+                    onClick={btn.onClick}
+                    aria-disabled={locked}
+                    title={
+                      !isFree
+                        ? "In the £19 pack — checkout is not live yet"
+                        : locked
+                          ? "Enter your email and tick consent to unlock"
+                          : undefined
+                    }
+                    className={
+                      "ws-btn inline-flex items-center justify-center gap-1.5 px-3 " +
+                      (locked
+                        ? "cursor-not-allowed border border-slate-300 bg-slate-100 text-slate-500 shadow-none hover:bg-slate-100"
+                        : btn.primary
+                          ? "ws-btn-primary"
+                          : "ws-btn-navy")
+                    }
+                  >
+                    {locked ? (
+                      <LockIcon className="h-4 w-4 shrink-0" />
+                    ) : (
+                      <BtnIcon className="h-4 w-4 shrink-0" />
+                    )}
+                    {btn.label}
+                  </button>
+                );
+              })}
             </div>
+            {!exportUnlocked && (
+              <p className="mt-2 text-center text-xs font-medium text-slate-500">
+                {isFree
+                  ? "Locked until you enter your email and tick consent above."
+                  : "Locked — this letter is in the £19 pack and checkout is not live yet."}
+              </p>
+            )}
 
             <div aria-live="polite" role="status">
               {status && (

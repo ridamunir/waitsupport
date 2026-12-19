@@ -4,6 +4,7 @@ import { Open_Sans } from "next/font/google";
 import { fullCodeForShort } from "@/lib/languages";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { siteUrl } from "@/lib/site-url";
 
 // Open Sans: self-hosted at build time by next/font, so no Google
 // Fonts request happens at runtime.
@@ -23,12 +24,18 @@ export const metadata = {
   title: "WaitSupport — Support First",
   description:
     "Support letters while you wait for an autism or ADHD assessment. Support based on need, not diagnosis. First School SENCO letter free.",
-  // waitsupport.co.uk is not bought yet — the live URL comes from the
-  // environment, never hardcoded here.
-  ...(process.env.NEXT_PUBLIC_SITE_URL
-    ? { metadataBase: process.env.NEXT_PUBLIC_SITE_URL }
-    : {}),
+  // Canonical/OG base: real NEXT_PUBLIC_SITE_URL when set, otherwise
+  // the live Vercel address — never a placeholder (see lib/site-url.js).
+  metadataBase: new URL(siteUrl()),
   icons: { icon: "/favicon.svg" },
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
 };
 
 // <html lang> follows the page language: middleware marks prefixed
